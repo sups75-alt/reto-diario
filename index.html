@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reto diario de matemáticas con historias · Reto diario de mates</title><meta name="description" content="Un reto de mates con historia cada día para primaria y ESO, con pista y solución paso a paso."><link rel="stylesheet" href="estilo.css"></head><body>
+<header><strong>🧮 Reto diario de mates</strong><a href="index.html">Hoy</a><a href="niveles.html">Niveles</a><a href="packs.html">Packs PDF</a><a href="boletin.html">Boletín</a></header>
+<main><h1>El reto de mates de hoy</h1><p>Un problema con historia cada día, para tres momentos: calentamiento, reto y súper reto. Elige tu nivel.</p>
+<p id="fecha" class="peq"></p><div id="niveles" class="niveles"></div>
+<noscript><p>Activa JavaScript para ver el reto de hoy, o entra en <a href="niveles.html">todos los niveles</a>.</p></noscript>
+<h2>¿Cómo funciona?</h2><p>Cada reto tiene su pista y su solución paso a paso. Los resultados se calculan con un programa y se comprueban con un segundo método distinto antes de publicarse. No pedimos cuenta, no guardamos datos y no hay anuncios.</p>
+<p><a class="btn" href="niveles.html">Ver todos los retos</a><a class="btn o" href="packs.html">Packs en PDF para imprimir</a></p>
+<script>
+fetch('datos.json').then(r=>r.json()).then(d=>{
+ const ini=new Date(d.inicio+'T00:00:00');const hoy=new Date();hoy.setHours(0,0,0,0);
+ let i=Math.floor((hoy-ini)/86400000);let antes=i<0;if(i<0)i=0;i=i%d.dias;
+ document.getElementById('fecha').textContent=antes?'Los retos empiezan el '+ini.toLocaleDateString('es-ES')+'. Mientras, prueba el día 1.':'Día '+(i+1)+' · '+hoy.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const cont=document.getElementById('niveles');
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ for(const n in d.niveles){const N=d.niveles[n];let h='<div class="card"><h2 style="margin-top:0">'+esc(N.nombre)+'</h2>';
+  N.retos[i].forEach(r=>{h+='<p><span class="tag">'+esc(r.dif)+'</span><strong>'+esc(r.titulo)+'</strong><br>'+esc(r.enun)+'</p><details><summary>💡 Pista</summary><p>'+esc(r.pista)+'</p></details><details><summary>✅ Solución</summary><div class="sol"><ol>'+r.pasos.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol><p><strong>Respuesta: '+esc(r.resp)+'</strong></p></div></details>'});
+  cont.insertAdjacentHTML('beforeend',h+'</div>');}
+});
+</script></main>
+<footer><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad y cookies</a><a href="contacto.html">Contacto</a><br>Retos creados con ayuda de IA y comprobados automáticamente. Sin rastreadores, sin cuentas, sin datos de menores.</footer></body></html>
